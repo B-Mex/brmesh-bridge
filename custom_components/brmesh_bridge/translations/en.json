@@ -1,0 +1,23 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect BRMesh bridge",
+        "description": "Enter the address of your Pico W bridge. The token is in the bridge's config (bruecke_wlan.json, written by the setup wizard).",
+        "data": {
+          "host": "Host or IP address",
+          "port": "Port",
+          "token": "Token"
+        }
+      }
+    },
+    "error": {
+      "nicht_erreichbar": "No bridge answered at that address. Is it powered on and on the same network?",
+      "falsches_token": "The bridge answered, but rejected the token.",
+      "keine_raeume": "The bridge has no rooms configured yet. Run the setup wizard to learn your rooms first."
+    },
+    "abort": {
+      "already_configured": "This bridge is already set up."
+    }
+  }
+}

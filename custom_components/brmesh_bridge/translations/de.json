@@ -1,0 +1,23 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Funkbrücke verbinden",
+        "description": "Adresse der Pico-W-Brücke eintragen. Das Token steht in der Datei bruecke_wlan.json, die der Einrichtungs-Assistent geschrieben hat.",
+        "data": {
+          "host": "Adresse oder IP",
+          "port": "Port",
+          "token": "Token"
+        }
+      }
+    },
+    "error": {
+      "nicht_erreichbar": "Unter dieser Adresse hat keine Brücke geantwortet. Hängt sie am Strom und im selben Netz?",
+      "falsches_token": "Die Brücke hat geantwortet, weist das Token aber ab.",
+      "keine_raeume": "Die Brücke kennt noch keine Räume. Erst den Einrichtungs-Assistenten laufen lassen und Räume anlernen."
+    },
+    "abort": {
+      "already_configured": "Diese Brücke ist schon eingerichtet."
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "_hinweis": [
+    "So sieht die Datei aus, die den wertvollsten Test dieses Projekts",
+    "traegt: echte Funkpakete deiner eigenen Hersteller-App.",
+    "Sie heisst im Betrieb 'mitschnitte.json' und liegt neben fastcon.py.",
+    "Anlegen mit:  python3 tools/anker_erzeugen.py",
+    "",
+    "WARUM SIE NICHT MITGELIEFERT WIRD: Ein mitgeschnittenes Paket",
+    "enthaelt den Mesh-Schluessel im Klartext - die Fuellbytes der",
+    "Nutzlast werden mit ihm XOR-verknuepft, und 0 XOR k ergibt k.",
+    "Genau darauf beruht die Schluesselsuche dieses Projekts. Wer ein",
+    "Paket veroeffentlicht, veroeffentlicht seinen Schluessel gleich mit.",
+    "",
+    "WOZU SIE GUT IST: Ohne echte Pakete kann eine durchgaengig falsch",
+    "gerechnete Kodierung unbemerkt bleiben - wer mit demselben Fehler",
+    "baut und zerlegt, bekommt einen stimmigen Rundlauf. Genau so sah",
+    "die falsche CRC verbreiteter Vorlagen lange richtig aus. Erst zwei",
+    "echte Pakete haben sie ueberfuehrt."
+  ],
+  "mitschnitte": [
+    {
+      "name": "A",
+      "advertisement": "02081a1bfff0ff... (31 Bytes aus der Luft)",
+      "mesh_key": "deine8hex",
+      "sequenz": 5,
+      "lampe": 1,
+      "daten": "900000ff0000",
+      "koerper": "... (16 Bytes, verwuerfelt)",
+      "crc": 55431
+    }
+  ]
+}

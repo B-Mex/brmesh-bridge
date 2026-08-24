@@ -1,0 +1,12 @@
+{
+  "domain": "brmesh_bridge",
+  "name": "BRMesh Bridge",
+  "codeowners": ["@B-Mex"],
+  "config_flow": true,
+  "documentation": "https://github.com/B-Mex/brmesh-bridge",
+  "integration_type": "hub",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/B-Mex/brmesh-bridge/issues",
+  "requirements": [],
+  "version": "1.0.0"
+}

@@ -1,0 +1,13 @@
+# Geheimnisse - gehoeren NIE ins Repo
+# (mitschnitte.json enthaelt echte Funkpakete - und darin
+#  steht der Mesh-Schluessel im Klartext)
+pico/mitschnitte.json
+pico/bruecke_konfig.json
+bruecke_zugang.json
+bruecke_wlan.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/

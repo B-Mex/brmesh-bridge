@@ -1,0 +1,13 @@
+{
+  "wlan_ssid": "HIER_DEIN_WLAN_NAME",
+  "wlan_passwort": "HIER_DEIN_WLAN_PASSWORT",
+  "hostname": "brmesh-bridge",
+  "port": 8760,
+  "token": "WIRD_BEIM_EINRICHTEN_ERZEUGT",
+  "mesh_key": "DEIN_MESH_KEY_8_HEXZIFFERN",
+  "raeume": {
+    "wohnzimmer": 1,
+    "kueche": 2
+  },
+  "farben": {}
+}

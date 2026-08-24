@@ -1,0 +1,285 @@
+# Beispiel-Dashboard fuer die BRMesh Bridge
+#
+# So einsetzen: Dashboard bearbeiten -> ⋮ -> "Rohkonfiguration bearbeiten"
+# -> diesen Abschnitt unter "sections:" einfuegen. Oder Karte fuer Karte
+# ueber "Karte hinzufuegen -> Manuell".
+#
+# Die Entitaetsnamen (light.brmesh_bridge_<raum>) haengen an DEINEN
+# Raumnamen aus dem Einrichtungs-Assistenten - bitte anpassen. Welche es
+# gibt, zeigt Entwicklerwerkzeuge -> Zustaende, Filter "brmesh".
+#
+# Achtung beim Tempo-Regler: Er heisst number.BRMESH_BRIDGE_disko_tempo,
+# nicht number.disko_tempo - Home Assistant setzt bei Entitaeten mit
+# Geraet den Geraetenamen voran. Zeigt eine Karte "Entitaet nicht
+# gefunden", ist fast immer das die Ursache.
+#
+# Der Diskomodus laeuft hier als EFFEKT der Lampe - kein Skript noetig.
+# Die Lampe fuehrt ihn selbst weiter; beendet wird er durch jeden
+# normalen Befehl (Farbe, Weiss, Aus).
+
+type: grid
+cards:
+  - type: heading
+    heading: Lichteffekte
+    heading_style: title
+    icon: mdi:lightbulb-group
+  - type: light
+    entity: light.brmesh_bridge_esszimmer
+    name: Esszimmer
+    icon: mdi:silverware-fork-knife
+    grid_options:
+      columns: 3
+      rows: auto
+  - type: light
+    entity: light.brmesh_bridge_kinderbett
+    name: Kinderbett
+    icon: mdi:bed
+    grid_options:
+      columns: 3
+      rows: auto
+  - type: light
+    entity: light.brmesh_bridge_flur
+    name: Flur
+    icon: mdi:door-open
+    grid_options:
+      columns: 3
+      rows: auto
+  - type: light
+    entity: light.brmesh_bridge_wohnzimmer
+    name: Wohnzimmer
+    icon: mdi:sofa
+    grid_options:
+      columns: 3
+      rows: auto
+  - type: light
+    entity: light.brmesh_bridge_kinderzimmer
+    name: Kinderzimmer
+    icon: mdi:teddy-bear
+    grid_options:
+      columns: 3
+      rows: auto
+  - type: light
+    entity: light.brmesh_bridge_buero
+    name: Büro
+    icon: mdi:desk
+    grid_options:
+      columns: 3
+      rows: auto
+  - type: light
+    entity: light.brmesh_bridge_schlafzimmer
+    name: Schlafzimmer
+    icon: mdi:bed-king
+    grid_options:
+      columns: 3
+      rows: auto
+  - type: light
+    entity: light.brmesh_bridge_kueche
+    name: Küche
+    icon: mdi:stove
+    grid_options:
+      columns: 3
+      rows: auto
+  - type: horizontal-stack
+    cards:
+      - type: button
+        name: Alle Warm
+        icon: mdi:white-balance-sunny
+        show_name: true
+        show_icon: true
+        tap_action:
+          action: perform-action
+          perform_action: light.turn_on
+          target:
+            entity_id: [light.brmesh_bridge_esszimmer, light.brmesh_bridge_kinderbett, light.brmesh_bridge_flur, light.brmesh_bridge_wohnzimmer, light.brmesh_bridge_kinderzimmer, light.brmesh_bridge_buero, light.brmesh_bridge_schlafzimmer, light.brmesh_bridge_kueche]
+          data:
+            white: 255
+      - type: button
+        name: Alle Rot
+        icon: mdi:palette
+        show_name: true
+        show_icon: true
+        tap_action:
+          action: perform-action
+          perform_action: light.turn_on
+          target:
+            entity_id: [light.brmesh_bridge_esszimmer, light.brmesh_bridge_kinderbett, light.brmesh_bridge_flur, light.brmesh_bridge_wohnzimmer, light.brmesh_bridge_kinderzimmer, light.brmesh_bridge_buero, light.brmesh_bridge_schlafzimmer, light.brmesh_bridge_kueche]
+          data:
+            rgb_color: [255, 0, 0]
+            brightness: 153
+      - type: button
+        name: Alle Grün
+        icon: mdi:palette
+        show_name: true
+        show_icon: true
+        tap_action:
+          action: perform-action
+          perform_action: light.turn_on
+          target:
+            entity_id: [light.brmesh_bridge_esszimmer, light.brmesh_bridge_kinderbett, light.brmesh_bridge_flur, light.brmesh_bridge_wohnzimmer, light.brmesh_bridge_kinderzimmer, light.brmesh_bridge_buero, light.brmesh_bridge_schlafzimmer, light.brmesh_bridge_kueche]
+          data:
+            rgb_color: [0, 255, 0]
+            brightness: 153
+      - type: button
+        name: Alle Blau
+        icon: mdi:palette
+        show_name: true
+        show_icon: true
+        tap_action:
+          action: perform-action
+          perform_action: light.turn_on
+          target:
+            entity_id: [light.brmesh_bridge_esszimmer, light.brmesh_bridge_kinderbett, light.brmesh_bridge_flur, light.brmesh_bridge_wohnzimmer, light.brmesh_bridge_kinderzimmer, light.brmesh_bridge_buero, light.brmesh_bridge_schlafzimmer, light.brmesh_bridge_kueche]
+          data:
+            rgb_color: [0, 0, 255]
+            brightness: 153
+      - type: button
+        name: Alle aus
+        icon: mdi:lightbulb-off
+        show_name: true
+        show_icon: true
+        tap_action:
+          action: perform-action
+          perform_action: light.turn_off
+          target:
+            entity_id: [light.brmesh_bridge_esszimmer, light.brmesh_bridge_kinderbett, light.brmesh_bridge_flur, light.brmesh_bridge_wohnzimmer, light.brmesh_bridge_kinderzimmer, light.brmesh_bridge_buero, light.brmesh_bridge_schlafzimmer, light.brmesh_bridge_kueche]
+  - type: heading
+    heading: Diskomodus
+    heading_style: subtitle
+    icon: mdi:party-popper
+  - type: button
+    name: Esszimmer
+    icon: mdi:party-popper
+    show_name: true
+    show_icon: true
+    tap_action:
+      action: perform-action
+      perform_action: light.turn_on
+      target:
+        entity_id: light.brmesh_bridge_esszimmer
+      data:
+        effect: Disko
+    grid_options:
+      columns: 3
+  - type: button
+    name: Kinderbett
+    icon: mdi:party-popper
+    show_name: true
+    show_icon: true
+    tap_action:
+      action: perform-action
+      perform_action: light.turn_on
+      target:
+        entity_id: light.brmesh_bridge_kinderbett
+      data:
+        effect: Disko
+    grid_options:
+      columns: 3
+  - type: button
+    name: Flur
+    icon: mdi:party-popper
+    show_name: true
+    show_icon: true
+    tap_action:
+      action: perform-action
+      perform_action: light.turn_on
+      target:
+        entity_id: light.brmesh_bridge_flur
+      data:
+        effect: Disko
+    grid_options:
+      columns: 3
+  - type: button
+    name: Wohnzimmer
+    icon: mdi:party-popper
+    show_name: true
+    show_icon: true
+    tap_action:
+      action: perform-action
+      perform_action: light.turn_on
+      target:
+        entity_id: light.brmesh_bridge_wohnzimmer
+      data:
+        effect: Disko
+    grid_options:
+      columns: 3
+  - type: button
+    name: Kinderzimmer
+    icon: mdi:party-popper
+    show_name: true
+    show_icon: true
+    tap_action:
+      action: perform-action
+      perform_action: light.turn_on
+      target:
+        entity_id: light.brmesh_bridge_kinderzimmer
+      data:
+        effect: Disko
+    grid_options:
+      columns: 3
+  - type: button
+    name: Büro
+    icon: mdi:party-popper
+    show_name: true
+    show_icon: true
+    tap_action:
+      action: perform-action
+      perform_action: light.turn_on
+      target:
+        entity_id: light.brmesh_bridge_buero
+      data:
+        effect: Disko
+    grid_options:
+      columns: 3
+  - type: button
+    name: Schlafzimmer
+    icon: mdi:party-popper
+    show_name: true
+    show_icon: true
+    tap_action:
+      action: perform-action
+      perform_action: light.turn_on
+      target:
+        entity_id: light.brmesh_bridge_schlafzimmer
+      data:
+        effect: Disko
+    grid_options:
+      columns: 3
+  - type: button
+    name: Küche
+    icon: mdi:party-popper
+    show_name: true
+    show_icon: true
+    tap_action:
+      action: perform-action
+      perform_action: light.turn_on
+      target:
+        entity_id: light.brmesh_bridge_kueche
+      data:
+        effect: Disko
+    grid_options:
+      columns: 3
+  - type: button
+    name: Disko in allen Räumen
+    icon: mdi:party-popper
+    show_name: true
+    show_icon: true
+    tap_action:
+      action: perform-action
+      perform_action: light.turn_on
+      target:
+        entity_id: [light.brmesh_bridge_esszimmer, light.brmesh_bridge_kinderbett, light.brmesh_bridge_flur, light.brmesh_bridge_wohnzimmer, light.brmesh_bridge_kinderzimmer, light.brmesh_bridge_buero, light.brmesh_bridge_schlafzimmer, light.brmesh_bridge_kueche]
+      data:
+        effect: Disko
+    grid_options:
+      columns: 6
+  - type: tile
+    entity: number.brmesh_bridge_disko_tempo
+    name: Disko-Tempo
+    icon: mdi:speedometer
+    features_position: bottom
+    features:
+      - type: numeric-input
+        style: slider
+    grid_options:
+      columns: 12
+      rows: auto

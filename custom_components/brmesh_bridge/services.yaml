@@ -1,0 +1,52 @@
+lauschen:
+  name: Räume finden (lauschen)
+  description: >-
+    Hört dem Funk zu und meldet, welche Räume angesprochen wurden.
+    Während dieser Zeit in der Hersteller-App den gewünschten Raum
+    schalten - die Lampen funken nur dann. Es wird nichts gesendet.
+  fields:
+    sekunden:
+      name: Dauer
+      description: Wie lange zugehört wird.
+      default: 10
+      selector:
+        number:
+          min: 1
+          max: 25
+          unit_of_measurement: s
+
+raum_anlernen:
+  name: Raum anlernen
+  description: >-
+    Einen gehörten Raum benennen und dauerhaft in der Brücke speichern.
+    Danach erscheint er als Lampe.
+  fields:
+    nummer:
+      name: Raumnummer
+      description: Die Nummer aus "Räume finden".
+      required: true
+      selector:
+        number:
+          min: 1
+          max: 255
+          mode: box
+    name:
+      name: Name
+      description: >-
+        Klein, ohne Umlaute, nur a-z 0-9 _ - (z.B. "waschkueche"). Der
+        Name läuft als Text über die Leitung; Anzeigename und Symbol
+        macht die Integration daraus selbst.
+      required: true
+      selector:
+        text:
+
+raum_vergessen:
+  name: Raum vergessen
+  description: Einen angelernten Raum wieder aus der Brücke entfernen.
+  fields:
+    name:
+      name: Name
+      description: Der Name, unter dem der Raum angelernt wurde.
+      required: true
+      selector:
+        text:
